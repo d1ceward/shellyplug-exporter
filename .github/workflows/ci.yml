@@ -5,9 +5,9 @@ on:
       - master
       - develop
   pull_request:
-    types:
-      - opened
-      - synchronize
+  workflow_call:
+permissions:
+  contents: read
 jobs:
   lints:
     name: Lints
@@ -18,10 +18,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set crystal version environement variable
         run: echo "CRYSTAL_VERSION=$(grep '^crystal' .tool-versions | awk '{print $2}')" >> $GITHUB_ENV
-      # install-crystal v1.9.2 skips apt-get update, and the runner's stale index points at removed packages.
-      # Drop this once a release ships crystal-lang/install-crystal#84.
-      - name: Refresh apt package index
-        run: sudo apt-get update -q
       - name: Install Crystal
         uses: crystal-lang/install-crystal@47f17b5ecff0cc09e96fa95f5220311329bf4bc8 # v1.10.0
         with:
@@ -46,10 +42,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set crystal version environement variable
         run: echo "CRYSTAL_VERSION=$(grep '^crystal' .tool-versions | awk '{print $2}')" >> $GITHUB_ENV
-      # install-crystal v1.9.2 skips apt-get update, and the runner's stale index points at removed packages.
-      # Drop this once a release ships crystal-lang/install-crystal#84.
-      - name: Refresh apt package index
-        run: sudo apt-get update -q
       - name: Install Crystal
         uses: crystal-lang/install-crystal@47f17b5ecff0cc09e96fa95f5220311329bf4bc8 # v1.10.0
         with:
